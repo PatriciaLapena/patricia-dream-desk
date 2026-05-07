@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Patricia's Dream Life Vision Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background: #1a1a2e;
+            padding: 20px;
+        }
+        .vision-board {
+            width: 1600px;
+            height: 1000px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+            background: linear-gradient(180deg, #2d1b4e 0%, #1a1a2e 40%, #0f1419 100%);
+        }
+        
+        /* Wood desk surface */
+        .desk {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 45%;
+            background: 
+                linear-gradient(180deg, #4a3728 0%, #3d2e1f 50%, #2d1f14 100%);
+            box-shadow: inset 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        /* Wood grain texture */
+        .desk::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.1) 2px,
+                rgba(0,0,0,0.1) 4px
+            );
+            opacity: 0.5;
+        }
+        
+        /* Background photos */
+        .bg-photo {
+            position: absolute;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .bg-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .bg-1 {
+            width: 400px;
+            height: 300px;
+            top: 80px;
+            left: 100px;
+            transform: rotate(-3deg);
+            z-index: 2;
+        }
+        .bg-2 {
+            width: 350px;
+            height: 280px;
+            top: 60px;
+            left: 450px;
+            transform: rotate(2deg);
+            z-index: 3;
+        }
+        .bg-3 {
+            width: 380px;
+            height: 290px;
+            top: 70px;
+            right: 400px;
+            transform: rotate(-2deg);
+            z-index: 2;
+        }
+        .bg-4 {
+            width: 320px;
+            height: 260px;
+            top: 90px;
+            right: 80px;
+            transform: rotate(4deg);
+            z-index: 3;
+        }
+        
+        /* Polaroid photos */
+        .polaroid {
+            position: absolute;
+            background: white;
+            padding: 10px 10px 35px 10px;
+            box-shadow: 
+                0 8px 25px rgba(0,0,0,0.35),
+                0 3px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 100 !important;
+        }
+        .polaroid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .polaroid-1 {
+            width: 160px;
+            height: 190px;
+            top: 350px;
+            left: 80px;
+            transform: rotate(-12deg);
+        }
+        .polaroid-2 {
+            width: 150px;
+            height: 180px;
+            top: 320px;
+            left: 250px;
+            transform: rotate(8deg);
+        }
+        .polaroid-3 {
+            width: 140px;
+            height: 170px;
+            top: 340px;
+            right: 280px;
+            transform: rotate(-6deg);
+        }
+        .polaroid-4 {
+            width: 155px;
+            height: 185px;
+            top: 360px;
+            right: 100px;
+            transform: rotate(10deg);
+        }
+        
+        /* Oversized Check */
+        .big-check {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-1deg);
+            width: 650px;
+            height: 280px;
+            background: linear-gradient(135deg, #fffef8 0%, #fff 50%, #fffef8 100%);
+            border: 2px solid #c9a227;
+            border-radius: 8px;
+            box-shadow: 
+                0 15px 40px rgba(0,0,0,0.3),
+                inset 0 0 60px rgba(201, 162, 39, 0.05);
+            z-index: 20;
+            padding: 25px 35px;
+            font-family: 'Times New Roman', serif;
+        }
+        .check-bank {
+            font-size: 20px;
+            color: #1a365d;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .check-date-line {
+            text-align: right;
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .check-pay-label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 15px;
+        }
+        .check-payee {
+            font-size: 26px;
+            font-family: 'Brush Script MT', cursive;
+            color: #1a365d;
+            border-bottom: 1px solid #333;
+            display: inline-block;
+            min-width: 350px;
+            margin-top: 5px;
+        }
+        .check-amount-box {
+            position: absolute;
+            right: 35px;
+            top: 75px;
+            width: 150px;
+            height: 40px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a365d;
+        }
+        .check-amount-words {
+            font-size: 13px;
+            font-style: italic;
+            color: #333;
+            margin-top: 15px;
+            border-bottom: 1px solid #333;
+            display: inline-block;
+            width: 400px;
+        }
+        .check-memo {
+            font-size: 11px;
+            color: #666;
+            margin-top: 20px;
+        }
+        .check-signature {
+            position: absolute;
+            bottom: 35px;
+            right: 40px;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 28px;
+            color: #1a365d;
+        }
+        
+        /* Desk objects */
+        .desk-object {
+            position: absolute;
+            z-index: 25;
+        }
+        
+        /* Coffee mug */
+        .coffee-mug {
+            bottom: 120px;
+            left: 200px;
+            width: 70px;
+            height: 60px;
+            background: linear-gradient(to bottom, #f5f5f5 0%, #e0e0e0 100%);
+            border-radius: 0 0 35px 35px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .coffee-mug::before {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 10px;
+            width: 25px;
+            height: 30px;
+            border: 6px solid #e0e0e0;
+            border-radius: 0 15px 15px 0;
+        }
+        .coffee-mug::after {
+            content: 'RV';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+            font-weight: bold;
+            color: #e94560;
+        }
+        
+        /* Candle */
+        .candle {
+            bottom: 140px;
+            right: 280px;
+            width: 50px;
+            height: 70px;
+            background: linear-gradient(to right, #f4e4c1 0%, #fff8e7 50%, #f4e4c1 100%);
+            border-radius: 3px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 12px;
+            background: linear-gradient(to top, #ff6b35 0%, #ffd93d 100%);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px #ff6b35;
+        }
+        
+        /* Books */
+        .book-stack {
+            bottom: 100px;
+            right: 450px;
+            width: 100px;
+        }
+        .book {
+            width: 100%;
+            height: 22px;
+            margin-bottom: 4px;
+            border-radius: 2px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+        }
+        .book-red { background: linear-gradient(to right, #8b2635 0%, #a53e4d 100%); }
+        .book-blue { background: linear-gradient(to right, #1e3a5f 0%, #2e5a8f 100%); }
+        .book-green { background: linear-gradient(to right, #2d5a3d 0%, #3d7a4d 100%); }
+        
+        /* Globe */
+        .globe {
+            bottom: 130px;
+            left: 450px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #4a90a4 0%, #2d5a6b 50%, #1a3a4a 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 8px 20px rgba(0,0,0,0.3),
+                inset -10px -10px 20px rgba(0,0,0,0.3);
+        }
+        .globe::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 15px;
+            background: linear-gradient(to bottom, #8b6914 0%, #6b4e0f 100%);
+            border-radius: 0 0 5px 5px;
+        }
+        
+        /* Framed quote */
+        .frame {
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 350px;
+            height: 80px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            border: 4px solid #d4af37;
+            border-radius: 5px;
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        .frame-text {
+            color: #ffd93d;
+            font-size: 18px;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        /* Title */
+        .title {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 38px;
+            color: #e94560;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            z-index: 30;
+            background: rgba(26, 26, 46, 0.9);
+            padding: 12px 35px;
+            border-radius: 40px;
+            border: 3px solid #e94560;
+        }
+        
+        /* Bottom motto */
+        .motto {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            z-index: 30;
+        }
+        
+        /* Warm overlay */
+        .warm-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(255, 200, 100, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 70%, rgba(255, 150, 80, 0.1) 0%, transparent 50%);
+            z-index: 15;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="vision-board">
+        <!-- Title -->
+        <div class="title">✨ Patricia's Dream Life ✨</div>
+        
+        <!-- Background photos -->
+        <div class="bg-photo bg-1">
+            <img src="photo1.jpg" alt="Dream">
+        </div>
+        <div class="bg-photo bg-2">
+            <img src="photo2.jpg" alt="Vision">
+        </div>
+        <div class="bg-photo bg-3">
+            <img src="photo3.jpg" alt="Goals">
+        </div>
+        <div class="bg-photo bg-4">
+            <img src="photo4.jpg" alt="Life">
+        </div>
+        
+        <!-- Desk surface -->
+        <div class="desk"></div>
+        
+        <!-- Polaroid photos on desk -->
+        <div class="polaroid polaroid-1">
+            <img src="green-drink.jpg" alt="Healthy">
+        </div>
+        <div class="polaroid polaroid-2">
+            <img src="photo5.jpg" alt="Nutrition">
+        </div>
+        <div class="polaroid polaroid-3">
+            <img src="photo6.jpg" alt="Wellness">
+        </div>
+        <div class="polaroid polaroid-4">
+            <img src="photo7.jpg" alt="Vitality">
+        </div>
+        
+        <!-- Oversized Check -->
+        <div class="big-check">
+            <div class="check-bank">DREAM LIFE BANK</div>
+            <div class="check-date-line">Date: May 7, 2026</div>
+            <div class="check-pay-label">Pay to the Order of:</div>
+            <div class="check-payee">Patricia Lapena</div>
+            <div class="check-amount-box">$633.33</div>
+            <div class="check-amount-words">Six hundred thirty-three and 33/100 — DOLLARS</div>
+            <div class="check-memo">For: Three Homes • Travel • Freedom • Vitality</div>
+            <div class="check-signature">Patricia Lapena</div>
+        </div>
+        
+        <!-- Desk objects -->
+        <div class="desk-object coffee-mug"></div>
+        <div class="desk-object candle"></div>
+        <div class="desk-object book-stack">
+            <div class="book book-red"></div>
+            <div class="book book-blue"></div>
+            <div class="book book-green"></div>
+        </div>
+        <div class="desk-object globe"></div>
+        
+        <!-- Framed quote -->
+        <div class="frame">
+            <div class="frame-text">$633.33 PER DAY = MY DREAM LIFE</div>
+        </div>
+        
+        <!-- Motto -->
+        <div class="motto">Reclaimed Vitality • Three Homes • World Travel • Freedom</div>
+        
+        <!-- Warm overlay -->
+        <div class="warm-overlay"></div>
+    </div>
+</body>
+</html>
